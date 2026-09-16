@@ -1,0 +1,72 @@
+-- Create (Criar)          → Comando INSERT
+-- Read (Ler/Consultar)    → Comando SELECT
+-- Update (Atualizar/Mudar) → Comando UPDATE
+-- Delete (Excluir/Apagar) → Comando DELETE
+
+create database burguer_sara
+default character SET utf8mb4
+collate utf8mb4_0900_ai_ci;
+use burguer_sara;
+
+create table if not exists cardapio (
+    id int auto_increment primary key,
+    nome varchar(50),
+    categoria varchar(30),
+    preco decimal(10,2),
+    disponivel_estoque int
+) default charset = utf8mb4;
+
+insert into cardapio (nome, categoria, preco, disponivel_estoque) values
+('X-Burger Clássico', 'Hambúrgueres', 22.00, 50),
+('Batata Frita G', 'Acompanhamentos', 12.00, 40),
+('Combo Supremo', 'Combos', 45.00, 15),
+('Suco de Laranja 400ml', 'Bebidas', 8.00, 30),
+('Milkshake Ovomaltine', 'Sobremesas', 15.00, 20);
+
+UPDATE nome_tabela
+SET coluna = novo_valor
+WHERE condição;
+
+update cardapio set preço= 24.50 where id=1;
+select*from cardapio;
+
+-- =========================================================================
+-- RESOLUÇÃO DOS EXERCÍCIOS
+-- =========================================================================
+
+-- 5. Atualize o preço do produto X-Burger Clássico para R$ 24.50.
+UPDATE cardapio SET preco = 24.50 WHERE nome = 'X-Burger Clássico';
+
+-- 7. Atualize o preço do Combo Supremo para R$ 42.00.
+UPDATE cardapio SET preco = 42.00 WHERE nome = 'Combo Supremo';
+
+-- 9. Atualize o preço e o estoque da Batata Frita G para 60 unidades.
+-- Nota: Como o enunciado pede para atualizar o estoque para 60 unidades (e manter ou ajustar o preço conforme a lógica de mercado, mantivemos o preço original de 12.00 ou você pode definir apenas as colunas necessárias). Para atualizar ambos:
+UPDATE cardapio SET preco = 12.00, disponivel_estoque = 60 WHERE nome = 'Batata Frita G';
+
+-- 12. Mostre todos os dados e todas as colunas da tabela de cardápio.
+SELECT * FROM cardapio;
+
+-- 13. Selecione apenas o nome e o preço de todos os produtos cadastrados.
+SELECT nome, preco FROM cardapio;
+
+-- 14. Exiba todos os dados dos produtos que pertencem à categoria 'Bebidas'.
+SELECT * FROM cardapio WHERE categoria = 'Bebidas';
+
+-- 15. Busque os produtos que custam mais caro que 15.00 reais.
+SELECT * FROM cardapio WHERE preco > 15.00;
+
+-- 16. Busque todos os produtos que tenham menos de 25 unidades no estoque.
+SELECT * FROM cardapio WHERE disponivel_estoque < 25;
+
+-- 17. Selecione os produtos que custam exatamente 12.00 reais.
+SELECT * FROM cardapio WHERE preco = 12.00;
+
+-- 18. Busque o nome e o estoque dos produtos que custam menos ou igual a 15.00 reais.
+SELECT nome, disponivel_estoque FROM cardapio WHERE preco <= 15.00;
+
+-- 19. Mostre todos os produtos que têm mais de 30 unidades disponíveis no estoque (disponivel_estoque > 30).
+SELECT * FROM cardapio WHERE disponivel_estoque > 30;
+
+-- 20. Selecione todos os dados de produtos que NÃO pertencem à categoria 'Bebidas' (categoria != 'Bebidas').
+SELECT * FROM cardapio WHERE categoria != 'Bebidas';
